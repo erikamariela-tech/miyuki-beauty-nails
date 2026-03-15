@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contenido %}
+<h1> Bienvenida a Miyuki Beauty Nails</h1>
+<!-- BUSCADOR -->
+<form method="GET" style="margin-bottom:2rem;">
+    <div style="display:flex; gap:1rem; max-width:600px;">
+        <input type="text" name="q" value="{{ query }}" placeholder="Buscar servicios..."
+            style="flex:1; padding:0.7rem 1rem; border:2px solid #88cecc; border-radius:50px; font-family:'Playfair Display',serif; font-size:0.9rem; outline:none;">
+        <button type="submit"
+            style="background:#88cecc; color:white; border:none; border-radius:50px; padding:0.7rem 1.5rem; font-weight:bold; cursor:pointer;">
+            🔍 Buscar
+        </button>
+    </div>
+</form>
+
+<!-- RESULTADOS -->
+{% if mostrar_resultados %}
+<div style="margin-bottom:2rem;">
+    <h2 style="color:#000000;">Resultados para "{{ query }}"</h2>
+    {% for m in manicures %}
+    <div class="tarjeta">
+        <div style="display:flex; gap:1.5rem; align-items:center;">
+            {% if m.imagen %}
+            <img src="{{ m.imagen.url }}" alt="{{ m.nombre }}" style="width:150px; height:150px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+            {% endif %}
+            <div>
+                <p style="font-size:0.75rem; color:#350625; font-weight:bold; margin:0 0 0.3rem;">💅 Manicure</p>
+                <h3 style="margin:0 0 0.5rem;">{{ m.nombre }}</h3>
+                <p style="color:#064d4a; font-weight:bold;">${{ m.precio }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% for p in pedicures %}
+    <div class="tarjeta">
+        <div style="display:flex; gap:1.5rem; align-items:center;">
+            {% if p.imagen %}
+            <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" style="width:150px; height:150px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+            {% endif %}
+            <div>
+                <p style="font-size:0.75rem; color:#88cecc; font-weight:bold; margin:0 0 0.3rem;">🦶 Pedicure</p>
+                <h3 style="margin:0 0 0.5rem;">{{ p.nombre }}</h3>
+                <p style="color:#88cecc; font-weight:bold;">${{ p.precio }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% for p in pestanas %}
+    <div class="tarjeta">
+        <div style="display:flex; gap:1.5rem; align-items:center;">
+            {% if p.imagen %}
+            <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" style="width:150px; height:150px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+            {% endif %}
+            <div>
+                <p style="font-size:0.75rem; color:#88cecc; font-weight:bold; margin:0 0 0.3rem;">👁 Pestañas</p>
+                <h3 style="margin:0 0 0.5rem;">{{ p.nombre }}</h3>
+                <p style="color:#88cecc; font-weight:bold;">${{ p.precio }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% for c in cejas %}
+    <div class="tarjeta">
+        <div style="display:flex; gap:1.5rem; align-items:center;">
+            {% if c.imagen %}
+            <img src="{{ c.imagen.url }}" alt="{{ c.nombre }}" style="width:150px; height:150px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+            {% endif %}
+            <div>
+                <p style="font-size:0.75rem; color:#88cecc; font-weight:bold; margin:0 0 0.3rem;">✨ Cejas</p>
+                <h3 style="margin:0 0 0.5rem;">{{ c.nombre }}</h3>
+                <p style="color:#88cecc; font-weight:bold;">${{ c.precio }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% for a in adicionales %}
+    <div class="tarjeta">
+        <div style="display:flex; gap:1.5rem; align-items:center;">
+            {% if a.imagen %}
+            <img src="{{ a.imagen.url }}" alt="{{ a.nombre }}" style="width:150px; height:150px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+            {% endif %}
+            <div>
+                <p style="font-size:0.75rem; color:#88cecc; font-weight:bold; margin:0 0 0.3rem;">🌸 Adicional</p>
+                <h3 style="margin:0 0 0.5rem;">{{ a.nombre }}</h3>
+                <p style="color:#88cecc; font-weight:bold;">${{ a.precio }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% if not manicures and not pedicures and not pestanas and not cejas and not adicionales %}
+    <p style="color:#999;">No se encontraron resultados para "{{ query }}" 😔</p>
+    {% endif %}
+</div>
+{% endif %}
+<p>🌸Tu belleza nos inspira🌸</p>
+<p>En Miyuki Beauty Nails, nos dedicamos a realzar tu belleza natural con nuestros servicios de manicure, pedicure, pestañas, cejas y tratamientos adicionales. Nuestro equipo de profesionales está comprometido a brindarte una experiencia única y personalizada en cada visita.</p>
+
+<!-- CARRUSEL 3 IMÁGENES -->
+<div style="position:relative; width:100%; margin:2rem auto; overflow:hidden;">
+
+    <div id="carrusel" style="display:flex; align-items:center; transition:transform 0.4s ease;">
+        <img src="{% static 'img/foto1.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto3.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto4.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto5.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto6.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto7.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto8.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto9.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto10.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto11.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+        <img src="{% static 'img/foto12.jpg' %}" style="min-width:405px; height:506px; object-fit:cover;">
+    </div>
+
+    <!-- FLECHA IZQUIERDA -->
+    <button onclick="mover(-1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.8); border:none; border-radius:50%; width:40px; height:40px; font-size:1.2rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.2);">‹</button>
+
+    <!-- FLECHA DERECHA -->
+    <button onclick="mover(1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.8); border:none; border-radius:50%; width:40px; height:40px; font-size:1.2rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.2);">›</button>
+
+</div>
+
+<script>
+    let actual = 1;
+    const total = 11;
+    const ancho = 405;
+
+    function actualizar() {
+        const carrusel = document.getElementById('carrusel');
+        const imgs = carrusel.querySelectorAll('img');
+        
+        carrusel.style.transform = `translateX(calc(50% - ${ancho * actual + ancho / 2}px))`;
+        
+        imgs.forEach((img, i) => {
+            if (i === actual) {
+                img.style.opacity = '1';
+                img.style.transform = 'scale(1)';
+                img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.2)';
+            } else {
+                img.style.opacity = '0.4';
+                img.style.transform = 'scale(0.85)';
+                img.style.boxShadow = 'none';
+            }
+        });
+    }
+
+    function mover(direccion) {
+        actual += direccion;
+        if (actual < 0) actual = total - 1;
+        if (actual >= total) actual = 0;
+        actualizar();
+    }
+
+    actualizar();
+</script>
+
+<div style="display:flex; flex-direction:column; gap:1.5rem; margin-top:2rem;">
+
+    <a href="/manicure/" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+            <img src="{% static 'img/manicure.jpg' %}" style="width:180px; height:120px; object-fit:cover;">
+            <div style="padding:1rem;">
+                <h2 style="margin:0; color:#333;"> Manicure</h2>
+                <p style="color:#666; margin:0.5rem 0 0;">Cuidado y diseño de uñas de manos</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="/pedicure/" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+            <img src="{% static 'img/pedicure.jpg' %}" style="width:180px; height:120px; object-fit:cover;">
+            <div style="padding:1rem;">
+                <h2 style="margin:0; color:#333;"> Pedicure</h2>
+                <p style="color:#666; margin:0.5rem 0 0;">Cuidado y diseño de uñas de pies</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="/pestanas/" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+            <img src="{% static 'img/pestanas.jpg' %}" style="width:180px; height:120px; object-fit:cover;">
+            <div style="padding:1rem;">
+                <h2 style="margin:0; color:#333;"> Pestañas</h2>
+                <p style="color:#666; margin:0.5rem 0 0;">Extensión y diseño de pestañas</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="/cejas/" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+            <img src="{% static 'img/cejas.jpg' %}" style="width:180px; height:120px; object-fit:cover;">
+            <div style="padding:1rem;">
+                <h2 style="margin:0; color:#333;"> Cejas</h2>
+                <p style="color:#666; margin:0.5rem 0 0;">Diseño y perfilado de cejas</p>
+            </div>
+        </div>
+    </a>
+
+    <a href="/adicional/" style="text-decoration:none;">
+        <div style="display:flex; align-items:center; background:white; border-radius:16px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+            <img src="{% static 'img/adicional.jpg' %}" style="width:180px; height:120px; object-fit:cover;">
+            <div style="padding:1rem;">
+                <h2 style="margin:0; color:#333;"> Adicional</h2>
+                <p style="color:#666; margin:0.5rem 0 0;">Servicios adicionales de belleza</p>
+            </div>
+        </div>
+    </a>
+
+</div>
+
+<!-- UBICACIÓN Y HORARIOS -->
+<div style="display:flex; gap:2rem; margin-top:3rem; flex-wrap:wrap;">
+
+    <!-- HORARIOS -->
+    <div style="background:white; border-radius:16px; padding:2rem; flex:1; min-width:250px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+        <h2 style="margin-top:0; color:#88cecc;">🕐 Horarios</h2>
+        <table style="width:100%; border-collapse:collapse;">
+            <tr style="border-bottom:1px solid #f0f0f0;">
+                <td style="padding:0.5rem 0; font-weight:bold;">Lunes a Viernes</td>
+                <td style="padding:0.5rem 0; text-align:right;">10:00 - 20:00</td>
+            </tr>
+            <tr style="border-bottom:1px solid #f0f0f0;">
+                <td style="padding:0.5rem 0; font-weight:bold;">Sábado</td>
+                <td style="padding:0.5rem 0; text-align:right;">9:30 - 20:30</td>
+            </tr>
+            <tr>
+                <td style="padding:0.5rem 0; font-weight:bold;">Domingo</td>
+                <td style="padding:0.5rem 0; text-align:right;">10:00 - 19:30</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <div style="background:white; border-radius:16px; padding:2rem; flex:1; min-width:250px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+        <h2 style="margin-top:0; color:#88cecc;">📍 Ubicación</h2>
+        <p style="margin:0 0 0.5rem;"><strong>Dirección:</strong> C.C. El Recreo</p>
+        <p style="margin:0 0 0.5rem;"><strong>Ciudad:</strong> Quito</p>
+        <p style="margin:0 0 0.5rem;"><strong>Teléfono:</strong> 0987654321</p>
+        <p style="margin:0;"><strong>Email:</strong> info@miyukinailspa.com</p>
+    </div>
+
+</div>
+
+{% endblock %}

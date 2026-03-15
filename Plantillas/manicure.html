@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h1>💅 Manicure</h1>
+
+{% for m in manicures %}
+<div class="tarjeta">
+    <div style="display:flex; gap:1.5rem; align-items:center; {% if forloop.counter|divisibleby:2 %}flex-direction:row-reverse;{% endif %}">
+        {% if m.imagen %}
+        <img src="{{ m.imagen.url }}" alt="{{ m.nombre }}" style="width:250px; height:300px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+        {% endif %}
+        <div>
+            <h2 style="margin-top:0;">{{ m.nombre }}</h2>
+            <p>{{ m.descripcion }}</p>
+            <p><strong>Precio:</strong> <span style="color:#88cecc; font-size:1.3rem; font-weight:bold;">${{ m.precio }}</span></p>
+            {% if m.disponible %}
+            <span style="background:#d1fae5; color:#065f46; padding:0.3rem 0.75rem; border-radius:50px; font-size:0.8rem; font-weight:bold;">✓ Disponible</span>
+            {% else %}
+            <span style="background:#fee2e2; color:#991b1b; padding:0.3rem 0.75rem; border-radius:50px; font-size:0.8rem; font-weight:bold;">✕ No disponible</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% empty %}
+<p>No hay servicios de manicure cargados todavía.</p>
+{% endfor %}
+
+{% endblock %}

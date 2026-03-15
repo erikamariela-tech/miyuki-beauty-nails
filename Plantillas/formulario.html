@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h1>📩 Contacto</h1>
+
+<form method="POST" style="background:white; padding:2rem; border-radius:12px; max-width:500px; box-shadow: 0 2px 8px rgba(255,110,180,0.2);">
+    {% csrf_token %}
+    
+    <div style="margin-bottom:1rem;">
+        <label><strong>Nombre:</strong></label><br>
+        <input type="text" name="nombre" required
+            style="width:100%; padding:0.5rem; border:2px solid #ff6eb4; border-radius:8px; margin-top:0.3rem;">
+    </div>
+
+    <div style="margin-bottom:1rem;">
+        <label><strong>Email:</strong></label><br>
+        <input type="email" name="email" required
+            style="width:100%; padding:0.5rem; border:2px solid #ff6eb4; border-radius:8px; margin-top:0.3rem;">
+    </div>
+
+    <div style="margin-bottom:1rem;">
+        <label><strong>Mensaje:</strong></label><br>
+        <textarea name="mensaje" rows="4" required
+            style="width:100%; padding:0.5rem; border:2px solid #ff6eb4; border-radius:8px; margin-top:0.3rem;"></textarea>
+    </div>
+
+    <button type="submit"
+        style="background:#ff6eb4; color:white; padding:0.75rem 2rem; border:none; border-radius:8px; font-size:1rem; cursor:pointer; font-weight:bold;">
+        Enviar 💕
+    </button>
+</form>
+
+{% endblock %}

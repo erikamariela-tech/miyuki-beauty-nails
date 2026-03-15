@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h1>🌸 Adicional</h1>
+
+{% for a in adicionales %}
+<div class="tarjeta">
+    <div style="display:flex; gap:1.5rem; align-items:center; {% if forloop.counter|divisibleby:2 %}flex-direction:row-reverse;{% endif %}">
+        {% if a.imagen %}
+        <img src="{{ a.imagen.url }}" alt="{{ a.nombre }}" style="width:250px; height:300px; object-fit:cover; border-radius:12px; flex-shrink:0;">
+        {% endif %}
+        <div>
+            <h2 style="margin-top:0;">{{ a.nombre }}</h2>
+            <p>{{ a.descripcion }}</p>
+            <p><strong>Precio:</strong> <span style="color:#88cecc; font-size:1.3rem; font-weight:bold;">${{ a.precio }}</span></p>
+            {% if a.disponible %}
+            <span style="background:#d1fae5; color:#065f46; padding:0.3rem 0.75rem; border-radius:50px; font-size:0.8rem; font-weight:bold;">✓ Disponible</span>
+            {% else %}
+            <span style="background:#fee2e2; color:#991b1b; padding:0.3rem 0.75rem; border-radius:50px; font-size:0.8rem; font-weight:bold;">✕ No disponible</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% empty %}
+<p>No hay servicios adicionales cargados todavía.</p>
+{% endfor %}
+
+{% endblock %}
